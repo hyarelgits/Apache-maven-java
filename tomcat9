@@ -1,0 +1,42 @@
+<role rolename="manager-gui"/>
+<role rolename="manager-script"/>
+<role rolename="admin-gui"/>
+
+<user username="admin"
+      password="REPLACE_WITH_STRONG_PASSWORD"
+      roles="manager-gui,manager-script,admin-gui"/>
+
+
+Replace REPLACE_WITH_STRONG_PASSWORD with your own strong password.
+
+Important: The sample users in your screenshot are commented out, so Tomcat ignores them.
+
+Step 2: Save the file
+
+In GNU nano:
+
+Press Ctrl + O
+Press Enter
+Press Ctrl + X
+Step 3: Restart Tomcat
+sudo systemctl restart tomcat9
+
+Check the status:
+
+sudo systemctl status tomcat9
+Step 4: Open Tomcat Manager
+
+On your Ubuntu VM, open:
+
+http://localhost:8080/manager/html
+
+Log in using:
+
+Username: admin
+Password: The strong password you configured.
+Step 5: Understand the roles
+Role	Purpose
+manager-gui	Access Tomcat Manager web interface
+manager-script	Deploy applications using scripts or Maven
+admin-gui	Access Tomcat Host Manager
+admin-script	Access Host Manager scripting interface
