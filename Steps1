@@ -1,0 +1,158 @@
+1. What is the error?
+Your terminal shows:
+
+
+
+[INFO] Compiling 3 source files with javac
+[ERROR] BUILD FAILURE
+[ERROR] Fatal error compiling:
+error: release version 17 not supported
+Root cause
+Your pom.xml is configured to compile using Java 17, but the Java compiler currently used by Maven does not support Java 17.
+
+This usually means an older JDK is installed or Maven is pointing to the wrong JDK.
+
+2. Step 1: Check your Java version
+Run these commands in your Ubuntu terminal:
+
+
+
+java -version
+
+
+javac -version
+
+
+mvn -version
+Expected output after correction:
+
+
+
+openjdk version "17.x.x"
+ 
+javac 17.x.x
+ 
+Apache Maven 3.x.x
+Java version: 17.x.x
+Pay special attention to the Java version displayed by Maven.
+
+3. Step 2: Install Java 17
+Run:
+
+
+
+sudo apt update
+
+
+sudo apt install openjdk-17-jdk -y
+Verify:
+
+
+
+java -version
+javac -version
+4. Step 3: Configure Java 17
+If multiple Java versions are installed, select Java 17.
+
+
+
+sudo update-alternatives --config java
+Select the entry containing:
+
+
+
+java-17-openjdk
+Next, configure the compiler:
+
+
+
+sudo update-alternatives --config javac
+Select Java 17 again.
+
+Set JAVA_HOME for the current terminal:
+
+
+
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+
+
+export PATH=$JAVA_HOME/bin:$PATH
+Verify:
+
+
+
+mvn -version
+It should now report Java 17.
+
+5. Step 4: Compile your Spring Boot application
+Go to your project directory:
+
+
+
+cd ~/maven-springboot-demo
+Clean previous compilation files:
+
+
+
+mvn clean
+Compile:
+
+
+
+mvn compile
+Expected result:
+
+
+
+[INFO] BUILD SUCCESS
+6. Step 5: Package your application
+Once compilation succeeds:
+
+
+
+mvn clean package
+If your Spring Boot Maven plugin is correctly configured, this should create an executable JAR.
+
+Check:
+
+
+
+ls -lh target/
+You should see a JAR file such as:
+
+
+
+maven-springboot-demo-1.0.0.jar
+Then run:
+
+
+
+java -jar target/maven-springboot-demo-1.0.0.jar
+The application should start if its dependencies and configuration are correct.
+
+Important observation
+Your first screenshot shows:
+
+
+
+maven-springboot-demo/
+├── pom.xml
+├── src/
+├── k8s/
+└── target/
+And three Java source files:
+
+DemoApplication.java
+HelloController.java
+HelloControllerTest.java
+These are being compiled from src/main/java, including HelloControllerTest.java. Conventionally, test classes belong in src/test/java, but this is not the cause of your current compilation error.
+
+Next action
+First, execute these three commands and share their output:
+
+
+
+java -version
+javac -version
+mvn -version
+I can then identify exactly which Java configuration is causing your Maven build failure.
