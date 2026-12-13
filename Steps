@@ -1,0 +1,313 @@
+PART 1: Create the Spring Boot Application
+Step 1. Create project directories
+
+Run:
+
+mkdir -p ~/maven-springboot-demo/src/main/java/com/example/demo
+mkdir -p ~/maven-springboot-demo/src/test/java/com/example/demo
+mkdir -p ~/maven-springboot-demo/k8s
+ 
+cd ~/maven-springboot-demo
+
+Our project structure will be:
+
+maven-springboot-demo/
+├── pom.xml
+├── Dockerfile
+├── .dockerignore
+├── src/
+│   ├── main/
+│   │   └── java/
+│   │       └── com/example/demo/
+│   │           ├── DemoApplication.java
+│   │           └── HelloController.java
+│   └── test/
+│       └── java/
+│           └── com/example/demo/
+│               └── HelloControllerTest.java
+└── k8s/
+    ├── deployment.yaml
+    └── service.yaml
+Step 2. Create pom.xml
+
+Location:
+
+~/maven-springboot-demo/pom.xml
+
+Run:
+
+nano pom.xml
+
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="
+         http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.13</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.example</groupId>
+    <artifactId>maven-springboot-demo</artifactId>
+    <version>1.0.0</version>
+
+    <name>maven-springboot-demo</name>
+
+    <properties>
+        <java.version>17</java.version>
+    </properties>
+
+    <dependencies>
+
+        <!-- REST API and embedded Tomcat -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Unit and integration testing -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+
+            <!-- Creates an executable Spring Boot JAR -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+
+        </plugins>
+    </build>
+
+</project>
+
+
+================
+
+
+Explanation:
+
+groupId: Identifies your project organization.
+artifactId: Defines the application artifact name.
+version: Defines the application version.
+spring-boot-starter-web: Provides REST API support and embedded Tomcat.
+spring-boot-maven-plugin: Packages the application as an executable JAR.
+
+This example uses Spring Boot 3.3.13 with Java 17.
+
+
+
+
+===============
+
+
+Step 3. Create the main application
+
+File:
+
+src/main/java/com/example/demo/DemoApplication.java
+ 
+
+Run:
+
+nano src/main/java/com/example/demo/DemoApplication.java
+
+
+package com.example.demo;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+// Marks this class as the main Spring Boot application
+@SpringBootApplication
+public class DemoApplication {
+
+    // Application execution starts here
+    public static void main(String[] args) {
+
+        // Starts the Spring Boot application
+        SpringApplication.run(DemoApplication.class, args);
+    }
+}
+
+
+=============
+
+
+
+
+Step 4. Create REST API Controller
+
+File:
+
+src/main/java/com/example/demo/HelloController.java
+
+Run:
+
+nano src/main/java/com/example/demo/HelloController.java
+
+
+
+package com.example.demo;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+// Handles incoming HTTP REST requests
+@RestController
+public class HelloController {
+
+    // Maps HTTP GET requests to /hello
+    @GetMapping("/hello")
+    public String hello() {
+
+        // Returns a message to the client
+        return "Hello from Spring Boot Maven Docker Kubernetes!";
+    }
+
+    // Simple endpoint for Kubernetes health checks
+    @GetMapping("/health")
+    public String health() {
+
+        return "OK";
+    }
+}
+
+
+
+============
+
+
+We have created two API endpoints:
+
+Endpoint	Purpose
+/hello	Return a welcome message
+/health	Check application availability
+
+
+===========
+
+
+PART 2: Build Application Using Maven
+Step 5. Create an automated test
+
+File:
+
+src/test/java/com/example/demo/HelloControllerTest.java
+
+Run:
+
+nano src/test/java/com/example/demo/HelloControllerTest.java
+
+Paste:
+
+
+
+package com.example.demo;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class HelloControllerTest {
+
+    @Test
+    void helloReturnsExpectedMessage() {
+
+        HelloController controller = new HelloController();
+
+        String result = controller.hello();
+
+        assertEquals(
+            "Hello from Spring Boot Maven Docker Kubernetes!",
+            result
+        );
+    }
+
+    @Test
+    void healthReturnsOk() {
+
+        HelloController controller = new HelloController();
+
+        assertEquals("OK", controller.health());
+    }
+}
+
+
+
+----------------
+
+
+
+Step 6. Build the application
+
+Make sure you are in the project directory:
+
+cd ~/maven-springboot-demo
+
+Run:
+
+mvn clean package
+
+Maven performs these operations:
+
+Deletes previous build output.
+Downloads required dependencies.
+Compiles Java source files.
+Compiles and executes tests.
+Packages the application into a JAR.
+
+Expected result:
+
+Tests run: 2, Failures: 0, Errors: 0
+ 
+BUILD SUCCESS
+
+Check the generated JAR:
+
+ls -lh target/
+
+You should see:
+
+maven-springboot-demo-1.0.0.jar
+Step 7. Run Spring Boot locally
+java -jar target/maven-springboot-demo-1.0.0.jar
+
+Spring Boot starts on port 8080.
+
+Open another terminal:
+
+curl http://localhost:8080/hello
+
+Expected output:
+
+Hello from Spring Boot Maven Docker Kubernetes!
+
+Check health:
+
+curl http://localhost:8080/health
+
+Expected:
+
+OK
+
+Stop the application using Ctrl+C in the first terminal.
+
+
+
