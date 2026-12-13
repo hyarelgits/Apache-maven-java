@@ -1,0 +1,99 @@
+Now I can see the exact problem from your screenshot.
+
+You have Java 21 installed, but JAVA_HOME is pointing to an incorrect location.
+
+Your Ubuntu VM shows these directories:
+
+
+
+/usr/lib/jvm/java-1.21.0-openjdk-amd64
+/usr/lib/jvm/java-21-openjdk-amd64
+Let's fix this.
+
+Step 1: Set the correct JAVA_HOME
+Copy and execute these commands one by one:
+
+
+
+export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+
+
+export PATH=$JAVA_HOME/bin:$PATH
+Step 2: Verify Java
+
+
+echo $JAVA_HOME
+
+
+java -version
+
+
+javac -version
+
+
+mvn -version
+Expected Maven output should include:
+
+
+
+Java version: 21
+Step 3: Compile your Spring Boot application
+
+
+cd ~/maven-springboot-demo
+
+
+mvn clean compile
+Expected result:
+
+
+
+[INFO] BUILD SUCCESS
+Java 21 supports compiling your project with the Java 17 release setting.
+
+Step 4: Make JAVA_HOME permanent
+Because you're using the root account, execute:
+
+
+
+nano /root/.bashrc
+Add these two lines at the bottom:
+
+
+
+export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+export PATH=$JAVA_HOME/bin:$PATH
+Save and exit.
+
+Then execute:
+
+
+
+source /root/.bashrc
+Step 5: Build your application
+
+
+mvn clean package
+If successful:
+
+
+
+[INFO] BUILD SUCCESS
+Important
+You do not need to install Java 17. Your existing Java 21 JDK can compile Java 17 source code.
+
+If mvn -version still reports a JAVA_HOME error, execute:
+
+
+
+ls -l /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+This will help confirm that the configured JDK path is valid.
+
+
+
+
+
+
+
+
+
