@@ -1,0 +1,21 @@
+#!/bin/bash
+set -e
+
+echo "Checking Java version"
+java -version
+
+echo "Checking Maven version"
+mvn -version
+
+echo "Running Maven build"
+mvn -B clean install
+
+echo "Copying JAR to another project"
+
+mkdir -p /var/lib/jenkins/workspace/docker-build/target
+
+cp target/*.jar /var/lib/jenkins/workspace/docker-build/target/
+
+echo "Artifact copied successfully"
+
+
