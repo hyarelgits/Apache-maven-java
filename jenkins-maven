@@ -1,0 +1,90 @@
+Step 1: Create a Freestyle project
+Open Jenkins:
+
+Click New Item.
+Enter maven-freestyle.
+Select Freestyle project.
+Click OK.
+Important: Select Freestyle project, not Maven project.
+
+Step 2: Configure GitHub
+Under Source Code Management, select Git.
+
+Repository URL:
+
+
+
+https://github.com/hyarelgits/devmasterter10.git
+Choose the correct branch and credentials if required.
+
+Step 3: Configure the build
+Go to:
+
+Build Steps → Add build step → Execute shell
+
+Enter:
+
+
+
+#!/bin/bash
+set -e
+ 
+echo "Checking Java version"
+java -version
+ 
+echo "Checking Maven version"
+mvn -version
+ 
+echo "Running Maven build"
+mvn -B clean test
+Step 4: Save and run
+Click:
+
+Save → Build Now → Console Output
+
+If Maven and the project are configured correctly, you should see:
+
+
+
+[INFO] BUILD SUCCESS
+Finished: SUCCESS
+This approach bypasses the Maven Integration Plugin launcher that is failing.
+
+3. Check Java and Maven on Ubuntu
+Before running the new job, execute:
+
+
+
+java -version
+
+
+mvn -version
+
+
+sudo -u jenkins mvn -version
+Also test your existing project directly:
+
+
+
+sudo -u jenkins mvn -B -f /var/lib/jenkins/workspace/m1/pom.xml clean test
+ 
+If this succeeds but your Maven project job fails, that strongly indicates a Jenkins Maven Integration issue rather than a project compilation issue.
+
+4. If you want to keep the Maven project job
+Check the installed versions of:
+
+Jenkins Maven Integration Plugin
+Apache Maven
+Java JDK
+Go to Manage Jenkins → Plugins → Installed and check Maven Integration.
+
+A compatible plugin update or Maven version adjustment may fix the launcher problem.
+
+My recommendation
+Because you are learning Jenkins, Maven, and Spring Boot deployment, use the Freestyle project with Execute shell first.
+
+It is simpler to troubleshoot and lets you verify that your Maven application builds successfully without the failing plugin.
+
+One question: When you created the new m1 job, did you select Maven project or Freestyle project?
+
+Your latest console output strong
