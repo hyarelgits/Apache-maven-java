@@ -1,0 +1,89 @@
+
+Manage Jenkins
+admin
+Configure
+General
+Description
+Plain text
+Preview
+Discard old builds
+?
+GitHub project
+Permission to Copy Artifact
+This project is parameterized
+?
+Throttle builds
+?
+Execute concurrent builds if necessary
+?
+Source Code Management
+Connect and manage your code repository to automatically pull the latest code for your builds.
+None
+Git
+?
+Repositories
+?
+Repository URL
+?
+Failed to connect to repository : Command "git ls-remote -h -- https://github.com/hyarelgits/devmasterter10.git HEAD" returned status code 128:
+stdout:
+stderr: fatal: unable to access 'https://github.com/hyarelgits/devmasterter10.git/': Could not resolve host: github.com
+Credentials
+?
+Branches to build
+?
+Branch Specifier (blank for 'any')
+?
+Repository browser
+?
+Additional Behaviours
+Triggers
+Set up automated actions that start your build based on specific events, like code changes or scheduled times.
+Trigger builds remotely (e.g., from scripts)
+?
+Build after other projects are built
+?
+Build periodically
+?
+GitHub hook trigger for GITScm polling
+?
+Poll SCM
+?
+Environment
+Configure settings and variables that define the context in which your build runs, like credentials, paths, and global parameters.
+Delete workspace before build starts
+Use secret text(s) or file(s)
+?
+Add timestamps to the Console Output
+Inspect build log for published build scans
+Terminate a build if it's stuck
+With Ant
+?
+Build Steps
+Automate your build process with ordered tasks like code compilation, testing, and deployment.
+Execute shell
+?
+Command
+See the list of available environment variables
+===================================
+#!/bin/bash
+
+set -e
+
+ 
+
+echo "Checking Java version"
+
+java -version
+
+ 
+
+echo "Checking Maven version"
+
+mvn -version
+
+ 
+
+echo "Running Maven build"
+
+mvn -B clean test
